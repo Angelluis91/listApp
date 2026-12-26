@@ -178,7 +178,7 @@ svg    { display: block; }
 .search-wrap input:focus { box-shadow: 0 0 0 3px rgba(255,255,255,.55); }
 .search-icon {
   position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
-  color: var(--ink-3); pointer-events: none;
+  color: var(--ink-3); pointer-events: none; z-index: 1;
 }
 .search-icon svg { width: 18px; height: 18px; }
 
@@ -442,11 +442,15 @@ svg    { display: block; }
 
 /* Móvil: nombre y precio arriba; cantidad y acciones en una segunda línea */
 @media (max-width: 560px) {
-  .items-flat-list .item-row { flex-wrap: wrap; row-gap: 0; padding-bottom: 4px; }
+  .items-flat-list .item-row { flex-wrap: wrap; row-gap: 0; min-height: 0; padding: 2px 4px 4px 0; }
   .items-flat-list .item-row::after { content: ''; flex-basis: 100%; order: 1; }
-  .items-flat-list .item-price { order: 1; }
-  .items-flat-list .item-qty { order: 2; margin-left: 40px; }
+  .items-flat-list .item-check { height: 40px; }
+  .items-flat-list .item-price { order: 1; height: 26px; }
+  .items-flat-list .item-qty { order: 2; margin-left: 34px; }
   .items-flat-list .item-actions { order: 2; margin-left: auto; }
+  .items-flat-list .qty-btn { width: 34px; height: 32px; }
+  .items-flat-list .icon-btn { width: 34px; height: 32px; }
+  .items-flat-list .icon-btn svg { width: 16px; height: 16px; }
   .items-flat-list .item-row .price-input { order: 1; }
 }
 
