@@ -428,6 +428,101 @@ svg    { display: block; }
 .btn-create { background: #1e1b4b; color: #fff; }
 .btn-create:hover { background: #312e81; }
 
+/* ── Contador de cantidad ──────────────────────────────────────────────────── */
+.item-qty { display: flex; align-items: center; flex-shrink: 0; }
+.qty-btn {
+  width: 32px; height: 40px; display: flex; align-items: center; justify-content: center;
+  font-size: 1rem; font-weight: 600; line-height: 1; color: var(--ink-3);
+  border-radius: var(--r-sm); transition: background var(--dur), color var(--dur);
+}
+.qty-btn:hover { background: rgba(255,255,255,.6); color: var(--primary); }
+.qty-btn svg { width: 15px; height: 15px; }
+.qty-value { min-width: 16px; text-align: center; font-size: .82rem; font-weight: 700; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.item-row.checked .qty-btn { opacity: .55; }
+
+/* Móvil: nombre y precio arriba; cantidad y acciones en una segunda línea */
+@media (max-width: 560px) {
+  .items-flat-list .item-row { flex-wrap: wrap; row-gap: 0; padding-bottom: 4px; }
+  .items-flat-list .item-row::after { content: ''; flex-basis: 100%; order: 1; }
+  .items-flat-list .item-price { order: 1; }
+  .items-flat-list .item-qty { order: 2; margin-left: 40px; }
+  .items-flat-list .item-actions { order: 2; margin-left: auto; }
+  .items-flat-list .item-row .price-input { order: 1; }
+}
+
+/* Fecha de última actualización de precios en la cabecera de tienda */
+.store-price-badge {
+  font-size: .68rem; font-weight: 600; white-space: nowrap; flex-shrink: 0;
+  color: var(--store-color); background: rgba(255,255,255,.7);
+  border: 1px solid rgba(17,24,39,.1); border-radius: 10px; padding: 2px 7px;
+}
+
+/* ── Cabecera de detalle: volver, editar, emoji, nombre y recordatorio ─────── */
+.detail-header-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.detail-edit-btn {
+  min-height: 44px; padding: 0 14px; border-radius: 22px;
+  display: flex; align-items: center; gap: 6px;
+  font-size: .8rem; font-weight: 600; color: var(--on-glass);
+  background: var(--glass-soft); border: 1px solid var(--glass-soft-line);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  transition: background var(--dur);
+}
+.detail-edit-btn:hover { background: rgba(255,255,255,.28); }
+.detail-edit-btn svg { width: 16px; height: 16px; }
+.detail-hero { display: flex; align-items: center; gap: 14px; margin-top: 18px; }
+.detail-hero-emoji {
+  width: 60px; height: 60px; flex-shrink: 0; border-radius: 18px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2.2rem; line-height: 1;
+  background: var(--glass-soft); border: 1px solid rgba(255,255,255,.3);
+}
+.detail-hero-body { flex: 1; min-width: 0; }
+.detail-hero-name {
+  font-size: 1.6rem; font-weight: 800; letter-spacing: -.02em; color: var(--on-glass);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.detail-hero-reminder {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 6px;
+  font-size: .8rem; font-weight: 500; color: var(--on-glass-2);
+}
+.detail-hero-reminder.hidden { display: none; }
+.detail-hero-reminder.expired #detail-reminder-text { opacity: .7; text-decoration: line-through; }
+.detail-gcal-link {
+  color: var(--on-glass); font-size: .74rem; font-weight: 600; text-decoration: none;
+  border: 1px solid rgba(255,255,255,.45); border-radius: 12px; padding: 3px 9px;
+  transition: background var(--dur);
+}
+.detail-gcal-link:hover { background: rgba(255,255,255,.18); }
+.detail-gcal-link.synced { opacity: .8; pointer-events: none; }
+
+/* ── Recordatorios en tarjetas de lista ────────────────────────────────────── */
+.reminder-btn { color: var(--ink-3); }
+.reminder-btn.has-reminder { color: var(--primary); }
+.reminder-badge {
+  display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; width: fit-content;
+  margin-top: 6px; padding: 3px 8px; border-radius: 10px;
+  font-size: .72rem; font-weight: 600; color: var(--primary); background: var(--primary-light);
+}
+.reminder-badge.expired { color: var(--ink-3); background: rgba(17,24,39,.06); text-decoration: line-through; }
+.reminder-gcal-link {
+  color: var(--primary); font-size: .7rem; font-weight: 700; text-decoration: none; white-space: nowrap;
+  border: 1px solid #c4b5fd; border-radius: 10px; padding: 1px 7px;
+}
+.reminder-gcal-link:hover { background: #fff; }
+.reminder-synced { color: var(--success); font-size: .7rem; font-weight: 700; }
+
+/* ── Recordatorio en el modal ──────────────────────────────────────────────── */
+.modal-label-optional { font-size: .7rem; font-weight: 400; color: var(--ink-4); text-transform: none; letter-spacing: 0; }
+.reminder-input-row { display: flex; align-items: center; gap: 6px; }
+.reminder-input-row input[type="datetime-local"] { flex: 1; min-width: 0; }
+.reminder-clear-btn {
+  flex-shrink: 0; width: 44px; height: 46px; border-radius: var(--r);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--ink-3); background: rgba(17,24,39,.06); transition: background var(--dur), color var(--dur);
+}
+.reminder-clear-btn:hover { background: var(--danger-light); color: var(--danger); }
+.reminder-clear-btn svg { width: 16px; height: 16px; }
+
 /* ── Navegadores sin backdrop-filter: cristal más opaco para mantener contraste ─ */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   :root { --glass: rgba(255,255,255,.92); --glass-strong: rgba(255,255,255,.96); }

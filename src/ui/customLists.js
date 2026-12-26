@@ -3,6 +3,7 @@ import { state }                          from '../state/appState.js';
 import { detailStats, buildGCalUrl, formatReminder } from '../utils/statsUtils.js';
 import { deleteListFromDB }              from '../services/listsService.js';
 import { openList }                      from './detail.js';
+import { ICONS, escapeHtml }             from './icons.js';
 
 // Devuelve true si el recordatorio ya ha pasado
 function isExpired(isoString) {
@@ -29,26 +30,26 @@ export function renderLists() {
     const card = document.createElement('div');
     card.className = 'list-card';
     card.innerHTML = `
-      <div class="list-card-emoji">${list.emoji}</div>
+      <div class="list-card-emoji">${escapeHtml(list.emoji)}</div>
       <div class="list-card-info">
-        <div class="list-card-name">${list.name}</div>
+        <div class="list-card-name">${escapeHtml(list.name)}</div>
         <div class="list-card-meta">${done}/${total} seleccionados</div>
         ${hasReminder ? `
           <div class="reminder-badge${expired ? ' expired' : ''}">
-            ${formatReminder(list.reminder)}
+            ${escapeHtml(formatReminder(list.reminder))}
             ${list.reminderSynced
-              ? `<span class="reminder-synced">✓ Calendar</span>`
-              : `<a class="reminder-gcal-link" href="${buildGCalUrl(list)}" target="_blank" rel="noopener">+ Google Calendar</a>`
+              ? `<span class="reminder-synced">En Calendar</span>`
+              : `<a class="reminder-gcal-link" href="${escapeHtml(buildGCalUrl(list))}" target="_blank" rel="noopener">+ Google Calendar</a>`
             }
           </div>` : ''}
         <div class="list-card-prog">
           <div class="list-card-prog-fill" style="width:${pct}%"></div>
         </div>
       </div>
-      <span class="list-card-arrow">›</span>
-      <button class="icon-btn sm reminder-btn${hasReminder ? ' has-reminder' : ''}" data-action="reminder-list" data-id="${list.id}" title="${hasReminder ? 'Cambiar recordatorio' : 'Añadir recordatorio'}">🔔</button>
-      <button class="icon-btn sm list-card-edit" data-action="edit-list" data-id="${list.id}" title="Editar lista">✏️</button>
-      <button class="icon-btn sm danger list-card-delete" title="Eliminar">🗑</button>
+      <span class="list-card-arrow">${ICONS.chevron}</span>
+      <button class="icon-btn sm reminder-btn${hasReminder ? ' has-reminder' : ''}" data-action="reminder-list" data-id="${escapeHtml(list.id)}" title="${hasReminder ? 'Cambiar recordatorio' : 'Añadir recordatorio'}" aria-label="${hasReminder ? 'Cambiar recordatorio' : 'Añadir recordatorio'}">${ICONS.bell}</button>
+      <button class="icon-btn sm list-card-edit" data-action="edit-list" data-id="${escapeHtml(list.id)}" title="Editar lista" aria-label="Editar lista">${ICONS.edit}</button>
+      <button class="icon-btn sm danger list-card-delete" title="Eliminar" aria-label="Eliminar lista">${ICONS.trash}</button>
     `;
 
     card.querySelector('.list-card-info').addEventListener('click', () => openList(list.id));

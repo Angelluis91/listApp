@@ -2,6 +2,7 @@
 import { state }                                   from '../state/appState.js';
 import { detailStats, buildGCalUrl, formatReminder } from '../utils/statsUtils.js';
 import { saveList }                                 from '../services/listsService.js';
+import { ICONS, escapeHtml }                        from './icons.js';
 
 const CHECK_SVG = `<svg viewBox="0 0 12 9" fill="none"><path d="M1 4.5L4.5 8L11 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
@@ -35,11 +36,11 @@ function createDetailRow(list, item) {
   const row = document.createElement('div');
   row.className = 'detail-item' + (item.done ? ' checked' : '');
   row.innerHTML = `
-    <button class="item-check ${item.done ? 'is-checked' : ''}">${item.done ? CHECK_SVG : ''}</button>
-    <span class="item-label">${item.label}</span>
+    <button class="item-check ${item.done ? 'is-checked' : ''}" aria-label="Marcar">${item.done ? CHECK_SVG : ''}</button>
+    <span class="item-label">${escapeHtml(item.label)}</span>
     <div class="item-actions">
-      <button class="icon-btn sm" title="Renombrar" data-action="edit-item">✏️</button>
-      <button class="icon-btn sm danger" title="Eliminar" data-action="delete-item">🗑</button>
+      <button class="icon-btn sm" title="Renombrar" aria-label="Renombrar" data-action="edit-item">${ICONS.edit}</button>
+      <button class="icon-btn sm danger" title="Eliminar" aria-label="Eliminar" data-action="delete-item">${ICONS.trash}</button>
     </div>
   `;
 

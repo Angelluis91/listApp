@@ -8,44 +8,46 @@
   <!-- Preconnect elimina latencia de DNS/TLS; la fuente se carga de forma no bloqueante -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"></noscript>
+  <meta name="theme-color" content="#3730a3">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
 </head>
 <body>
 
   <!-- Indicador de sincronización -->
   <div id="sync-dot" title="Estado de sincronización"></div>
 
-  <!-- TAB BAR -->
-  <div class="tab-bar">
-    <div class="tab active" id="tab-main">
-      <span class="tab-icon">🛒</span> La Compra
-    </div>
-    <div class="tab" id="tab-lists">
-      <span class="tab-icon">📋</span> Mis Listas
-    </div>
-  </div>
+  <!-- BARRA DE NAVEGACIÓN -->
+  <nav class="tab-bar" aria-label="Secciones">
+    <button class="tab active" id="tab-main">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11h11.2L21 8H6.2"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="18" cy="19.5" r="1.4"/></svg>
+      La Compra
+    </button>
+    <button class="tab" id="tab-lists">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>
+      Mis Listas
+    </button>
+  </nav>
 
   <!-- SCREEN: LA COMPRA -->
   <div class="screen active" id="screen-main">
     <div class="screen-header" id="main-header">
       <div class="header-row">
-        <div class="header-title">🛒 La Compra</div>
-        <div style="display:flex;gap:6px">
+        <h1 class="header-title">La Compra</h1>
+        <div class="header-actions">
           <button class="header-back" id="btn-pending">Ver pendientes</button>
           <button class="header-back" id="btn-clear">Limpiar</button>
         </div>
       </div>
-      <div class="summary-bar">
-        <div class="sum-block">
-          <div class="sum-num white" id="s-total">0</div>
-          <div class="sum-label">Total</div>
+      <div class="hero-total">
+        <div>
+          <div class="hero-total-label">Total seleccionado</div>
+          <div class="hero-total-amount" id="total-global">0.00 €</div>
         </div>
-        <div class="sum-divider"></div>
-        <div class="sum-block">
-          <div class="sum-num green" id="s-done">0</div>
-          <div class="sum-label">Seleccionados</div>
-        </div>
+        <div class="hero-count"><span id="s-done">0</span> de <span id="s-total">0</span></div>
+      </div>
+      <div class="global-progress">
+        <div class="global-progress-fill" id="g-prog" style="width:0%"></div>
       </div>
       <div class="store-totals-bar">
         <div class="store-total-block mercadona">
@@ -56,19 +58,12 @@
           <span class="store-total-label">Alcampo</span>
           <span class="store-total-amount" id="total-alcampo">0.00 €</span>
         </div>
-        <div class="store-total-block global">
-          <span class="store-total-label">Total</span>
-          <span class="store-total-amount" id="total-global">0.00 €</span>
-        </div>
-      </div>
-      <div class="global-progress">
-        <div class="global-progress-fill" id="g-prog" style="width:0%"></div>
       </div>
     </div>
     <div class="content">
       <div class="search-wrap">
-        <span class="search-icon">🔍</span>
-        <input type="text" id="main-search" placeholder="Buscar producto...">
+        <span class="search-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span>
+        <input type="text" id="main-search" placeholder="Buscar producto" aria-label="Buscar producto">
       </div>
       <div id="main-sections"></div>
     </div>
@@ -77,11 +72,11 @@
   <!-- SCREEN: MIS LISTAS -->
   <div class="screen" id="screen-lists">
     <div class="lists-header">
-      <div class="header-title">📋 Mis Listas</div>
+      <h1 class="header-title">Mis Listas</h1>
       <div class="lists-subtitle">Listas personalizadas</div>
     </div>
     <div class="lists-content">
-      <button class="new-list-btn" id="btn-new-list">＋ Nueva lista</button>
+      <button class="new-list-btn" id="btn-new-list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Nueva lista</button>
       <div id="lists-container"></div>
     </div>
   </div>
@@ -90,13 +85,13 @@
   <div class="screen" id="screen-detail">
     <div class="detail-header" id="detail-header">
       <div class="detail-header-top">
-        <button class="header-back" id="btn-back">← Volver</button>
-        <button class="detail-edit-btn" id="btn-detail-edit" title="Editar lista">✏️ Editar</button>
+        <button class="header-back" id="btn-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Volver</button>
+        <button class="detail-edit-btn" id="btn-detail-edit" title="Editar lista"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg>Editar</button>
       </div>
       <div class="detail-hero">
         <div class="detail-hero-emoji" id="detail-hero-emoji"></div>
         <div class="detail-hero-body">
-          <div class="detail-hero-name" id="detail-title"></div>
+          <h1 class="detail-hero-name" id="detail-title"></h1>
           <div class="detail-hero-reminder hidden" id="detail-reminder">
             <span id="detail-reminder-text"></span>
             <a class="detail-gcal-link" id="detail-gcal-link" href="#" target="_blank" rel="noopener">+ Google Calendar</a>
@@ -119,7 +114,7 @@
       </div>
     </div>
     <div class="add-item-bar">
-      <input type="text" id="new-item-input" placeholder="Añadir producto...">
+      <input type="text" id="new-item-input" placeholder="Añadir producto" aria-label="Añadir producto">
       <button id="btn-add-item">Añadir</button>
     </div>
     <div class="detail-content">
@@ -132,7 +127,7 @@
     <div class="modal">
       <h3 id="modal-title">Nueva lista</h3>
       <div class="modal-field">
-        <label>Nombre</label>
+        <label for="modal-name">Nombre</label>
         <input type="text" id="modal-name" placeholder="ej: Farmacia, Viaje...">
       </div>
       <div class="modal-field">
@@ -140,10 +135,10 @@
         <div class="emoji-picker" id="emoji-picker"></div>
       </div>
       <div class="modal-field">
-        <label>Recordatorio <span class="modal-label-optional">(opcional)</span></label>
+        <label for="modal-reminder">Recordatorio <span class="modal-label-optional">(opcional)</span></label>
         <div class="reminder-input-row">
           <input type="datetime-local" id="modal-reminder">
-          <button class="reminder-clear-btn" id="btn-clear-reminder" type="button" title="Quitar recordatorio">✕</button>
+          <button class="reminder-clear-btn" id="btn-clear-reminder" type="button" title="Quitar recordatorio" aria-label="Quitar recordatorio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         </div>
       </div>
       <div class="modal-actions">

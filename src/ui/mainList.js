@@ -3,6 +3,7 @@
 import { state }                   from '../state/appState.js';
 import { mainStats }               from '../utils/statsUtils.js';
 import { saveMain, saveStructure } from '../services/mainService.js';
+import { ICONS, escapeHtml }       from './icons.js';
 
 const CHECK_SVG   = `<svg viewBox="0 0 12 9" fill="none"><path d="M1 4.5L4.5 8L11 1" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const CHEVRON_SVG = `<svg class="store-chevron" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -16,8 +17,8 @@ function normalize(str) {
 }
 
 const STORE_CONFIG = {
-  mercadona: { label: 'Mercadona', color: '#00875a', light: '#e6f4f0', border: '#b2dfdb' },
-  alcampo:   { label: 'Alcampo',   color: '#e65c00', light: '#fff3e0', border: '#ffcc80' },
+  mercadona: { label: 'Mercadona', color: '#00704a', light: '#e6f4f0', border: '#b2dfdb' },
+  alcampo:   { label: 'Alcampo',   color: '#b34700', light: '#fff3e0', border: '#ffcc80' },
 };
 
 // Calcula el total en euros de los items marcados de una tienda concreta (precio × cantidad)
@@ -90,7 +91,7 @@ function renderStoreSection(store, items) {
   header.className = 'store-section-header';
   header.innerHTML = `
     <span class="store-section-title">${cfg.label}</span>
-    ${lastUpdate ? `<span class="store-price-badge" title="Última actualización de precios">✓ ${lastUpdate}</span>` : ''}
+    ${lastUpdate ? `<span class="store-price-badge" title="Última actualización de precios">Precios ${escapeHtml(lastUpdate)}</span>` : ''}
     <span class="store-section-count">${doneCount}/${allItems.length}</span>
     ${CHEVRON_SVG}
   `;
@@ -118,7 +119,7 @@ function renderStoreSection(store, items) {
   // Botón para añadir un elemento a esta tienda
   const addBtn = document.createElement('button');
   addBtn.className = 'add-item-btn';
-  addBtn.textContent = '＋ Añadir elemento';
+  addBtn.innerHTML = `${ICONS.plus}Añadir elemento`;
   addBtn.addEventListener('click', () => addItem(store, inner));
   inner.appendChild(addBtn);
 
@@ -137,18 +138,18 @@ function createItemRow(item) {
   const row = document.createElement('div');
   row.className = 'item-row' + (checked ? ' checked' : '');
   row.innerHTML = `
-    <button class="item-check ${checked ? 'is-checked' : ''}">${checked ? CHECK_SVG : ''}</button>
-    <span class="item-label">${item.label}</span>
+    <button class="item-check ${checked ? 'is-checked' : ''}" aria-label="Marcar">${checked ? CHECK_SVG : ''}</button>
+    <span class="item-label">${escapeHtml(item.label)}</span>
     <div class="item-qty">
-      <button class="qty-btn" data-action="qty-dec">−</button>
-      <span class="qty-value">${qty}</span>
-      <button class="qty-btn" data-action="qty-inc">+</button>
+      <button class="qty-btn" data-action="qty-dec" aria-label="Quitar uno">${ICONS.minus}</button>
+      <span class="qty-value">${escapeHtml(qty)}</span>
+      <button class="qty-btn" data-action="qty-inc" aria-label="Añadir uno">${ICONS.plus}</button>
     </div>
-    <button class="item-price" title="Editar precio unitario">${total}</button>
+    <button class="item-price" title="Editar precio unitario">${escapeHtml(total)}</button>
     <div class="item-actions">
-      <button class="icon-btn sm" title="Cambiar tienda" data-action="change-store">🔄</button>
-      <button class="icon-btn sm" title="Renombrar" data-action="edit-item">✏️</button>
-      <button class="icon-btn sm danger" title="Eliminar" data-action="delete-item">🗑</button>
+      <button class="icon-btn sm" title="Cambiar tienda" aria-label="Cambiar tienda" data-action="change-store">${ICONS.swap}</button>
+      <button class="icon-btn sm" title="Renombrar" aria-label="Renombrar" data-action="edit-item">${ICONS.edit}</button>
+      <button class="icon-btn sm danger" title="Eliminar" aria-label="Eliminar" data-action="delete-item">${ICONS.trash}</button>
     </div>
   `;
 
