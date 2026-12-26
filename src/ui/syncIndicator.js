@@ -16,8 +16,10 @@ export function setOk() {
   }
 }
 
-// Muestra el indicador en rojo al detectar un error de sincronización
-export function setError() {
+// Muestra el indicador en rojo al detectar un error de sincronización.
+// Si Firestore rechaza a la cuenta (reglas), avisa a main.js para mostrar "sin acceso"
+export function setError(err) {
   const el = dot();
   if (el) el.className = 'error';
+  if (err?.code === 'permission-denied') window.dispatchEvent(new Event('listup:acceso-denegado'));
 }

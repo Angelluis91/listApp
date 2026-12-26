@@ -20,7 +20,7 @@ export function subscribeMain(onUpdate) {
       setOk();
       if (onUpdate) onUpdate();
     },
-    (err) => { console.error('[mainService] Error en suscripción:', err); setError(); }
+    (err) => { console.error('[mainService] Error en suscripción:', err); setError(err); }
   );
 }
 
@@ -32,7 +32,7 @@ export async function saveMain() {
     setOk();
   } catch (err) {
     console.error('[mainService] Error al guardar estado:', err);
-    setError();
+    setError(err);
   }
 }
 
@@ -90,7 +90,7 @@ export function subscribeStructure(onUpdate) {
       setOk();
       if (onUpdate) onUpdate();
     },
-    (err) => { console.error('[mainService] Error en suscripción de estructura:', err); setError(); }
+    (err) => { console.error('[mainService] Error en suscripción de estructura:', err); setError(err); }
   );
 }
 
@@ -102,6 +102,6 @@ export async function saveStructure() {
     setOk();
   } catch (err) {
     console.error('[mainService] Error al guardar estructura:', err);
-    setError();
+    setError(err);
   }
 }

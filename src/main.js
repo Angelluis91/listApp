@@ -7,7 +7,8 @@ import { renderLists }                         from './ui/customLists.js';
 import { addDetailItem }                       from './ui/detail.js';
 import { openModal, closeModal, createList, openEditModal, clearReminder } from './ui/modal.js';
 import { switchTab, goBackToLists }            from './ui/navigation.js';
-import { state }                               from './state/appState.js';
+import { state, resetState }                   from './state/appState.js';
+import { watchAuth, signInWithGoogle, signOutAndClear, signOutOnly, onAccessDenied } from './services/authService.js';
 
 // ── Navegación por tabs ─────────────────────────────────────────────────────
 document.getElementById('tab-main').addEventListener('click', () => switchTab('main'));
@@ -46,7 +47,59 @@ document.getElementById('lists-container').addEventListener('click', e => {
   if (reminderBtn) { e.stopPropagation(); openEditModal(reminderBtn.dataset.id); }
 });
 
-// ── Inicio: suscribir a Firestore ───────────────────────────────────────────
-subscribeMain(renderMain);
-subscribeStructure(renderMain);
-subscribeLists(renderLists);
+// ── Sesión: sin cuenta permitida no se abre ninguna suscripción a Firestore ─
+const authError = document.getElementById('auth-error');
+const googleBtn = document.getElementById('btn-google');
+
+function showAuthError(message) {
+  authError.textContent = message;
+  authError.hidden = !message;
+}
+
+googleBtn.addEventListener('click', async () => {
+  showAuthError('');
+  googleBtn.disabled = true;
+  try {
+    await signInWithGoogle();
+  } catch (err) {
+    if (err?.code !== 'auth/popup-closed-by-user' && err?.code !== 'auth/cancelled-popup-request') {
+      console.error('[auth] Error al iniciar sesión:', err);
+      showAuthError(err?.code === 'auth/popup-blocked'
+        ? 'El navegador bloqueó la ventana de Google. Permite las ventanas emergentes e inténtalo de nuevo.'
+        : 'No se pudo iniciar sesión. Inténtalo de nuevo.');
+    }
+  } finally {
+    googleBtn.disabled = false;
+  }
+});
+
+document.getElementById('btn-signout').addEventListener('click', signOutAndClear);
+
+let started = false;
+
+watchAuth(user => {
+  document.body.classList.remove('checking');
+  if (!user) {
+    resetState();
+    started = false;
+    document.body.classList.add('locked');
+    return;
+  }
+  document.getElementById('session-email').textContent = user.email;
+  document.body.classList.remove('locked');
+  if (started) return;
+  started = true;
+  subscribeMain(renderMain);
+  subscribeStructure(renderMain);
+  subscribeLists(renderLists);
+});
+
+// Cuenta de Google válida pero no autorizada en las reglas: se avisa y se cierra la sesión
+onAccessDenied(async () => {
+  if (!started) return;
+  started = false;
+  resetState();
+  document.body.classList.add('locked');
+  showAuthError('Esta cuenta no tiene acceso a la lista. Entra con una de las cuentas autorizadas.');
+  await signOutOnly();
+});

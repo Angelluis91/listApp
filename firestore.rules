@@ -1,11 +1,46 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+
+    // Únicas cuentas con acceso. Para añadir o quitar a alguien, editar esta lista y desplegar.
+    function isMember() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.firebase.sign_in_provider == 'google.com'
+        && request.auth.token.email in ['angelluis1991@gmail.com', 'magapp92@gmail.com'];
+    }
+
+    // Listas personalizadas: límites de tamaño para frenar abuso de almacenamiento
     match /compra_lists/{listId} {
-      allow read, write: if true;
+      allow read, delete: if isMember();
+      allow create, update: if isMember()
+        && listId.size() <= 40
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 100
+        && request.resource.data.items is list
+        && request.resource.data.items.size() <= 500
+        && request.resource.data.size() <= 12;
     }
-    match /compra_main/{docId} {
-      allow read, write: if docId in ['state', 'structure'];
+
+    // Lista principal: estado de marcado y estructura de productos
+    match /compra_main/state {
+      allow read: if isMember();
+      allow write: if isMember() && request.resource.data.size() <= 2000;
     }
+    match /compra_main/structure {
+      allow read: if isMember();
+      allow write: if isMember()
+        && request.resource.data.items is list
+        && request.resource.data.items.size() <= 1000;
+    }
+
+    // Log de precios: lo escribe el script semanal con la cuenta de servicio (no pasa por reglas)
+    match /compra_main/price_log {
+      allow read: if isMember();
+      allow write: if false;
+    }
+
+    // Todo lo demás queda cerrado
   }
 }

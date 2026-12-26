@@ -1,5 +1,6 @@
 // Inicializa la app de Firebase y exporta la instancia de Firestore con caché persistente multi-pestaña
 import { initializeApp }                                                        from 'firebase/app';
+import { getAuth }                                                              from 'firebase/auth';
 import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager } from 'firebase/firestore';
 
 const firebaseConfig = {
@@ -12,6 +13,8 @@ const firebaseConfig = {
 };
 
 const app = initializeApp(firebaseConfig);
+
+export const auth = getAuth(app);
 
 // persistentLocalCache con persistentMultipleTabManager permite caché IndexedDB en múltiples pestañas
 export const db = initializeFirestore(app, {

@@ -20,7 +20,7 @@ export function subscribeLists(onUpdate) {
       setOk();
       if (onUpdate) onUpdate();
     },
-    (err) => { console.error('[listsService] Error en suscripción:', err); setError(); }
+    (err) => { console.error('[listsService] Error en suscripción:', err); setError(err); }
   );
 }
 
@@ -33,7 +33,7 @@ export async function saveList(list) {
     setOk();
   } catch (err) {
     console.error('[listsService] Error al guardar lista:', err);
-    setError();
+    setError(err);
   }
 }
 
@@ -56,6 +56,6 @@ export async function deleteListFromDB(id) {
     setOk();
   } catch (err) {
     console.error('[listsService] Error al eliminar lista:', err);
-    setError();
+    setError(err);
   }
 }
