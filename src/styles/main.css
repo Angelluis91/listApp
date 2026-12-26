@@ -440,18 +440,17 @@ svg    { display: block; }
 .qty-value { min-width: 16px; text-align: center; font-size: .82rem; font-weight: 700; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .item-row.checked .qty-btn { opacity: .55; }
 
-/* Móvil: nombre y precio arriba; cantidad y acciones en una segunda línea */
+/* Móvil: todo en una sola línea, con controles más estrechos */
 @media (max-width: 560px) {
-  .items-flat-list .item-row { flex-wrap: wrap; row-gap: 0; min-height: 0; padding: 2px 4px 4px 0; }
-  .items-flat-list .item-row::after { content: ''; flex-basis: 100%; order: 1; }
-  .items-flat-list .item-check { height: 40px; }
-  .items-flat-list .item-price { order: 1; height: 26px; }
-  .items-flat-list .item-qty { order: 2; margin-left: 34px; }
-  .items-flat-list .item-actions { order: 2; margin-left: auto; }
-  .items-flat-list .qty-btn { width: 34px; height: 32px; }
-  .items-flat-list .icon-btn { width: 34px; height: 32px; }
-  .items-flat-list .icon-btn svg { width: 16px; height: 16px; }
-  .items-flat-list .item-row .price-input { order: 1; }
+  .items-flat-list .item-row { gap: 2px; min-height: 44px; padding: 0 2px 0 0; }
+  .items-flat-list .item-check { width: 38px; height: 44px; }
+  .items-flat-list .item-label { font-size: .86rem; }
+  .items-flat-list .qty-btn { width: 24px; height: 40px; }
+  .items-flat-list .qty-btn svg { width: 13px; height: 13px; }
+  .items-flat-list .qty-value { min-width: 12px; font-size: .78rem; }
+  .items-flat-list .item-price { height: 26px; padding: 0 7px; font-size: .72rem; }
+  .items-flat-list .icon-btn { width: 28px; height: 40px; }
+  .items-flat-list .icon-btn svg { width: 15px; height: 15px; }
 }
 
 /* Fecha de última actualización de precios en la cabecera de tienda */
