@@ -1,0 +1,11 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /compra_lists/{listId} {
+      allow read, write: if true;
+    }
+    match /compra_main/{docId} {
+      allow read, write: if docId in ['state', 'structure'];
+    }
+  }
+}
